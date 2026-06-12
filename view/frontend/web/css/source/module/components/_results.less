@@ -1,0 +1,52 @@
+//
+//  Results Popup Styles
+//  ______________________________________________
+
+//
+//  Common
+//  ----------------------------------------------
+
+& when (@media-common = true) {
+    .page-header.type1,
+    .page-header.type2,
+    .page-header.type7,
+    .page-header.type8,
+    .page-header.type13,
+    .page-header.type16,
+    .page-header.type22,
+    .page-header.type23,
+    .page-header.type25,
+    .page-header.type28,
+    .page-header.type29 {
+        .amsearch-result-section {
+            left: 0;
+            width: fit-content;
+        }
+    }
+    .amsearch-block-header .amsearch-title {
+        font-size: 1.2rem;
+    }
+    .amsearch-item-container .amsearch-item .amsearch-link {
+        font-size: 1rem;
+    }
+}
+
+//
+//  Mobile
+//  ---------------------------------------------
+
+.media-width(@extremum, @break) when (@extremum = 'max') and (@break = @screen__m) {
+    .page-header.type8 {
+        .amsearch-result-section {
+            left: auto;
+            right: 0;
+        }
+    }
+}
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__m) {
+    .page-header .amsearch-input-wrapper {
+        min-width: stretch;
+        width: auto;
+    }
+}

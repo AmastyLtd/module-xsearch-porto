@@ -1,0 +1,72 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+
+<section class="amsearch-input-wrapper"
+         data-bind="
+            css: {
+                '-dynamic-width': data.isDynamicWidth,
+                '-match': $data.readyForSearch(),
+                '-typed': inputValue && inputValue().length
+            },
+            style: {
+                width: data.isDynamicWidth
+                ? '100%'
+                : document.querySelector('.block.block-search').offsetWidth > 0
+                ? document.querySelector('.block.block-search').offsetWidth - 4 + 'px' : ''
+            }
+            ">
+    <input type="text"
+           name="q"
+           placeholder="<?= $escaper->escapeHtmlAttr(__('Enter Keyword or Item')) ?>"
+           class="amsearch-input"
+           maxlength="128"
+           role="combobox"
+           aria-haspopup="false"
+           aria-autocomplete="both"
+           autocomplete="off"
+           aria-expanded="false"
+           data-amsearch-block="input"
+           enterkeyhint="search"
+           data-bind="
+                afterRender: initInputValue,
+                hasFocus: focused,
+                value: inputValue,
+                event: {
+                    keypress: onEnter,
+                },
+                valueUpdate: 'input'">
+    <!-- ko template: { name: templates.loader } --><!-- /ko -->
+    <button class="amsearch-button -close -clear -icon"
+            style="display: none"
+            data-bind="
+                event: {
+                    click: inputValue.bind(this, '')
+                },
+                attr: {
+                    title: $t('Clear Field')
+                },
+                visible: inputValue && inputValue().length,
+                style: {
+                    right: data.displaySearchButton ? '60px' : '0'
+                }">
+    </button>
+    <button class="amsearch-button -loupe -clear -icon -disabled"
+            data-bind="
+                event: {
+                    click: search
+                },
+                css: {
+                    '-disabled': !$data.match()
+                },
+                attr: {
+                    title: $t('Search')
+                },
+                style: {
+                    display: data.displaySearchButton ? 'none' : 'block'
+                }">
+    </button>
+</section>

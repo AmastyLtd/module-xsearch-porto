@@ -1,0 +1,21 @@
+{
+    "name": "amasty/module-xsearch-porto",
+    "description": "Advanced Search Porto Compatibility By Amasty",
+    "require": {
+        "php": ">=8.1",
+        "amasty/base": ">=1.21.3",
+        "amasty/xsearch": ">=1.22.0"
+    },
+    "homepage": "https://amasty.com/",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "proprietary",
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Amasty\\XsearchPorto\\": ""
+        }
+    }
+}

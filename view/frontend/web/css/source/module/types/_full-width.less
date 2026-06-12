@@ -1,0 +1,33 @@
+//
+//  Search Type Full Width Styles
+//  ______________________________________________
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__m) {
+    .am-porto-cmtb .page-wrapper .amsearch-full-width.-opened {
+        .main-toggle-menu > div.menu-title.closed {
+            z-index: 5;
+        }
+
+        .block.block-search {
+            & {
+                max-width: 100%;
+            }
+
+            .block-content {
+                .amsearch-wrapper-block {
+                    background: transparent;
+                    display: contents;
+                    z-index: 15;
+                }
+
+                .amsearch-input-wrapper .amsearch-button.-close {
+                    display: none;
+                }
+
+                .amsearch-result-section {
+                    margin-top: 2px;
+                }
+            }
+        }
+    }
+}

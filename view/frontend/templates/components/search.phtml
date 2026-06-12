@@ -1,0 +1,75 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Amasty\XsearchPorto\ViewModel\FormMiniData $viewModel
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$viewModel = $block->getViewModel();
+$options = $viewModel->getOptions();
+$isBaseSearch = $block->getNameInLayout() === 'top.search';
+$wrapperId = $isBaseSearch ? 'amsearch_wrapper' : 'amsearch_wrapper_' . uniqid();
+$colorSettings = $viewModel->getColorSettings();
+?>
+<div class="block block-search">
+    <div class="block block-content">
+        <div class="minisearch">
+            <div class="field search">
+                <?php if ($viewModel->shouldShowSearchLabel()): ?>
+                    <label class="label" for="search" data-role="minisearch-label">
+                        <span><?= $escaper->escapeHtml(__('Search')) ?></span>
+                    </label>
+                <?php endif; ?>
+                <div class="control">
+                    <section class="amsearch-wrapper-block"
+                             data-amsearch-wrapper="block"
+                             data-bind='
+                                scope: "<?= /* @noEscape */ $wrapperId ?>",
+                                mageInit: {
+                                    "Magento_Ui/js/core/app": {
+                                        components: {
+                                            <?= /* @noEscape */ $wrapperId ?>: {
+                                                component: "Amasty_Xsearch/js/wrapper",
+                                                data: <?= /* @noEscape */ $options ?>
+                                            }
+                                        }
+                                    }
+                                }'>
+                        <div class="amsearch-form-block"
+                             data-bind="
+                                  style: {
+                                        'justify-content': data.isDynamicWidth ? 'flex-end' : 'flex-start'
+                                  },
+                                  css: {
+                                    '-opened': opened
+                                  },
+                                  afterRender: initCssVariables">
+                            <?= /* @noEscape */ $block->fetchView($block->getTemplateFile('Amasty_XsearchPorto::search/input.phtml')) ?>
+                            <?= /* @noEscape */ $block->fetchView($block->getTemplateFile('Amasty_XsearchPorto::components/search_button.phtml')) ?>
+                            <?= /* @noEscape */ $block->fetchView($block->getTemplateFile('Amasty_XsearchPorto::components/results.phtml')) ?>
+                        </div>
+                        <?php if ($viewModel->isFullScreenEnabled()): ?>
+                            <button class="amsearch-button -full-close"
+                                    style="display: none;"
+                                    data-bind="
+                                        event: {
+                                            click: close
+                                        },
+                                        visible: opened">
+                            </button>
+                        <?php endif; ?>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/x-magento-init">
+{
+    "*": {
+        "Amasty_XsearchPorto/js/search-behavior": {
+            "isFullScreenEnabled": <?= /* @noEscape */ $viewModel->isFullScreenEnabled() ? 'true' : 'false' ?>
+        }
+    }
+}
+</script>

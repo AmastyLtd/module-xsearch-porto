@@ -1,0 +1,16 @@
+//
+//  Porto overlay stacking
+//  ______________________________________________
+
+& when (@media-common = true) {
+    body.-amsearch-overlay-opened {
+        main {
+            z-index: 5;
+        }
+
+        header.page-header:not(.sticky-header):not(.type27):not(.type8),
+        header.page-header:not(.sticky-header):not(.type27):not(.type8) .menu-title.closed {
+            z-index: auto;
+        }
+    }
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+       <section id="porto_settings" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <group id="header" translate="label" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+                <field id="search_type" translate="label comment" type="select" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Search Type</label>
+                    <source_model>Amasty\XsearchPorto\Model\Config\Settings\Header\Search\Type</source_model>
+                    <comment><![CDATA[Select Search Type To Use]]></comment>
+                </field>
+            </group>
+       </section>
+        <section id="amasty_xsearch">
+            <group id="general">
+                <field id="dynamic_search_width">
+                    <comment><![CDATA[Choose 'Default' to keep the original size of search field during searching process.<br/>Note: this option may not work with Porto Theme.]]></comment>
+                </field>
+                <field id="full_screen">
+                    <comment><![CDATA[Note: this option may not work with some Porto Theme header types.]]></comment>
+                    <tooltip>Some versions of the demo and header do not have a field for entering a search phrase. Instead they have a search icon.</tooltip>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

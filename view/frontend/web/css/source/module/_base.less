@@ -1,0 +1,60 @@
+//
+//  Base Styles
+//  ______________________________________________
+& when (@media-common = true) {
+    .am-porto-cmtb {
+        .type2 .block-search .block-content .amsearch-wrapper-block input.amsearch-input {
+            background: @color-white;
+        }
+
+        .block-search .block-content {
+            .amsearch-wrapper-block {
+                & {
+                    display: block;
+                    float: none;
+                    margin: 0;
+                    padding: 0;
+                }
+
+                &:before {
+                    background: transparent;
+                }
+
+                .actions .amsearch-button {
+                    opacity: 1;
+                }
+
+                input.amsearch-input {
+                    & {
+                        border: none;
+                    }
+
+                    &::placeholder {
+                        color: inherit;
+                    }
+                }
+
+                .amsearch-input-wrapper {
+                    &.-typed input.amsearch-input {
+                        padding-left: 30px;
+                    }
+
+                    .amsearch-loader-block {
+                        right: 100px;
+                    }
+                }
+            }
+        }
+    }
+}
+.media-width(@extremum, @break) when (@extremum = 'max') and (@break = @screen__m) {
+    .am-porto-cmtb .block-search .block-content .amsearch-input-wrapper .amsearch-button.-close {
+        right: 0 !important;
+    }
+}
+@media (min-width: 991px) {
+    .block.block-search:has(.amsearch-input-wrapper.-match.-dynamic-width) {
+        max-width: unset;
+        width: fit-content;
+    }
+}
