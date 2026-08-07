@@ -16,7 +16,7 @@ The module adds a new **Amasty Advanced Search** option to the Porto header sear
 Run the following commands:
 
 ```bash
-composer require amasty/module-advanced-search-porto
+composer require amasty/module-xsearch-porto
 php bin/magento setup:upgrade
 php bin/magento setup:di:compile
 php bin/magento setup:static-content:deploy <your_locale>
